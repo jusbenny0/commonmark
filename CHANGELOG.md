@@ -6,6 +6,9 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
 
 ## [Unreleased][unreleased]
 
+### Fixed
+- Preserved the class name `0` in the Attributes and Default Attributes extensions
+
 ### Added
 - Added `BlockContinueParserWithFastPathInterface`, which lets a block parser add plain lines to its block without `MarkdownParser` creating a cursor for each one (#1216)
 
