@@ -1,0 +1,40 @@
+name: Verify class 0 fix
+
+on:
+    push:
+        branches: [ci/preserve-zero-class]
+
+permissions:
+    contents: read
+
+jobs:
+    phpunit:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+            - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+              with:
+                  php-version: '8.4'
+                  extensions: curl, mbstring, yaml
+                  coverage: none
+                  tools: composer:v2
+            - run: composer install --no-interaction --no-progress
+              env:
+                  COMPOSER_MAX_PARALLEL_HTTP: 2
+            - run: vendor/bin/phpunit --no-coverage
+            - run: php tests/pathological/test.php
+
+    phpcs:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+            - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+              with:
+                  php-version: '7.4'
+                  extensions: curl, mbstring, yaml
+                  coverage: none
+                  tools: composer:v2
+            - run: composer install --no-interaction --no-progress
+              env:
+                  COMPOSER_MAX_PARALLEL_HTTP: 2
+            - run: vendor/bin/phpcs
